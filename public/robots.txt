@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://cm.athenatec.eu
+
+# Sitemaps
+Sitemap: https://cm.athenatec.eu/sitemap.xml
