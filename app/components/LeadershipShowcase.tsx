@@ -93,8 +93,12 @@ export default function LeadershipShowcase() {
             </div>
           </div>
 
-          {/* 3-Column Executive Team Grid */}
-          <div className="grid gap-7 md:grid-cols-3">
+          {/* Executive Team Grid */}
+          <div
+            className={`grid gap-7 ${
+              EXECUTIVE_TEAM.length === 1 ? "mx-auto max-w-md" : "md:grid-cols-3"
+            }`}
+          >
             {EXECUTIVE_TEAM.map((leader) => (
               <div
                 key={leader.name}

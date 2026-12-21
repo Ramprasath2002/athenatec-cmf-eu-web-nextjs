@@ -14,7 +14,6 @@ import HomeHero from "./components/HomeHero";
 import WhatWeDoSection from "./components/WhatWeDoSection";
 import ServicesArcShowcase from "./components/ServicesArcShowcase";
 import IndustryExpertiseCarousel from "./components/IndustryExpertiseCarousel";
-import ClientOutcomesSlider from "./components/ClientOutcomesSlider";
 import EuFaqSection from "./components/EuFaqSection";
 import {
   CLIENT_LOGOS,
@@ -232,23 +231,7 @@ export default function HomePage() {
       {/* 7. Industry Focus */}
       <IndustryExpertiseCarousel />
 
-      {/* 8. Client Outcomes */}
-      <section className="bg-white py-20">
-        <div className="eu-container">
-          <div className="mb-12 space-y-2 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0092d6]">
-              Client Outcomes
-            </p>
-            <h2 className="text-3xl font-bold text-[#0f2547] sm:text-4xl">
-              What Manufacturing Leaders Say
-            </h2>
-          </div>
-
-          <ClientOutcomesSlider />
-        </div>
-      </section>
-
-      {/* 9. Minimalist European Corporate CTA */}
+      {/* 8. Minimalist European Corporate CTA */}
       <section className="border-t border-slate-200 bg-white py-16">
         <div className="eu-container">
           <div className="rounded-xl border border-[#0f2547] bg-[#0f2547] p-8 text-white sm:p-12">

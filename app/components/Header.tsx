@@ -291,8 +291,42 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Desktop CTA */}
+        {/* Desktop Region Switcher + CTA */}
         <div className="hidden lg:flex items-center gap-3">
+          <div
+            role="group"
+            aria-label="Region site switcher"
+            className={[
+              "inline-flex items-center rounded-full border p-0.5 text-[12px] font-semibold transition",
+              transparentOverHero
+                ? "border-white/25 bg-white/10 text-white/85 backdrop-blur-sm"
+                : "border-slate-200 bg-slate-100 text-slate-600",
+            ].join(" ")}
+          >
+            <a
+              href="https://athenatec.com"
+              className={[
+                "rounded-full px-3 py-1 transition",
+                transparentOverHero
+                  ? "hover:bg-white/15 hover:text-white"
+                  : "hover:bg-white hover:text-[#0f2547]",
+              ].join(" ")}
+            >
+              USA
+            </a>
+            <span
+              aria-current="page"
+              className={[
+                "rounded-full px-3 py-1",
+                transparentOverHero
+                  ? "bg-[#0092d6] text-white shadow-sm"
+                  : "bg-[#0f2547] text-white shadow-sm",
+              ].join(" ")}
+            >
+              Europe
+            </span>
+          </div>
+
           <Link
             href="/contact"
             className={[
@@ -420,6 +454,26 @@ export default function Header() {
                     ))}
                   </div>
                 )}
+              </div>
+
+              <div
+                role="group"
+                aria-label="Region site switcher"
+                className="mt-2 grid grid-cols-2 rounded-md border border-slate-200 bg-slate-100 p-1 text-center text-xs font-semibold"
+              >
+                <a
+                  href="https://athenatec.com"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded py-2 text-slate-600 transition hover:bg-white hover:text-[#0f2547]"
+                >
+                  USA
+                </a>
+                <span
+                  aria-current="page"
+                  className="rounded bg-[#0f2547] py-2 text-white shadow-sm"
+                >
+                  Europe
+                </span>
               </div>
 
               <Link

@@ -11,7 +11,10 @@ export default function ClientOutcomesSlider() {
   const [isPaused, setIsPaused] = useState(false);
 
   const total = EU_TESTIMONIALS.length;
-  const extendedItems = [...EU_TESTIMONIALS, ...EU_TESTIMONIALS.slice(0, 2)];
+  const isSingle = total <= 1;
+  const extendedItems = isSingle
+    ? EU_TESTIMONIALS
+    : [...EU_TESTIMONIALS, ...EU_TESTIMONIALS.slice(0, 2)];
 
   useEffect(() => {
     const updateCols = () => {
@@ -29,12 +32,12 @@ export default function ClientOutcomesSlider() {
   }, []);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || isSingle) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [isPaused, total]);
+  }, [isPaused, isSingle, total]);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -43,6 +46,36 @@ export default function ClientOutcomesSlider() {
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % total);
   };
+
+  if (isSingle) {
+    const t = EU_TESTIMONIALS[0];
+    if (!t) return null;
+    return (
+      <div className="mx-auto max-w-2xl">
+        <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#f8fafc] p-7 sm:p-8">
+          <p className="text-base leading-relaxed text-slate-700">
+            &ldquo;{t.quote}&rdquo;
+          </p>
+
+          <div className="mt-6 flex items-center gap-3 border-t border-slate-200 pt-4">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white p-1">
+              <Image
+                src={t.image}
+                alt={t.name}
+                fill
+                sizes="40px"
+                className="object-contain"
+              />
+            </div>
+            <div>
+              <p className="text-sm font-bold text-[#0f2547]">{t.name}</p>
+              <p className="text-xs text-slate-500">{t.role}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const translatePercent = activeIndex * (100 / visibleCols);
 

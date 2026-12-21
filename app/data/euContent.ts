@@ -305,32 +305,11 @@ export const CLIENT_LOGOS = [
 
 export const EU_TESTIMONIALS = [
   {
-    name: "Alonso Moya",
-    role: "Site Director · Nevro",
-    image: "/assets/Clients/Nevro.webp",
-    quote:
-      "Athena was always proactive in delivering critical and strategic solutions for our manufacturing needs while safeguarding system integrity and transmitting deep domain knowledge throughout our MES journey.",
-  },
-  {
     name: "Jon Baker",
     role: "IT Manager · InnovaFlex Foundry",
     image: "/assets/Clients/InnovaFlex_Foundry.webp",
     quote:
       "Athena brings deep expertise in Critical Manufacturing MES execution—combining project management, software engineering, and responsive support to ensure complex programs succeed on time.",
-  },
-  {
-    name: "Siva Papaiya",
-    role: "Senior Director · MiaSolé Hi-Tech",
-    image: "/assets/Clients/Miasole.webp",
-    quote:
-      "The Athena team has unrivalled proficiency in manufacturing operations, and their commitment toward successful execution has consistently delivered measurable operational value.",
-  },
-  {
-    name: "Conformis Manufacturing",
-    role: "Medical Device Operations",
-    image: "/assets/Clients/Conformis.webp",
-    quote:
-      "Athena delivered continuously across our MES initiatives with zero bureaucracy—combining boutique agility with complete regulatory documentation and validation discipline.",
   },
 ];
 
@@ -346,15 +325,6 @@ export const EXECUTIVE_LEAD = {
 
 export const EXECUTIVE_TEAM = [
   {
-    name: "Peter Nakaso",
-    role: "VP of Sales",
-    image: "/assets/images/Peter-Picture.webp",
-    bio: "Peter Nakaso is an accomplished commercial and technical leader specializing in Critical Manufacturing MES services strategy and global multi-site manufacturing transformation.",
-    fullBio:
-      "Peter Nakaso brings more than 30 years of experience guiding regulated high-tech manufacturers from early CM MES discovery and architecture through global multi-site execution and sustained support.",
-    linkedin: "https://www.linkedin.com/in/peter-nakaso-b242631/",
-  },
-  {
     name: "Sachi Javli",
     role: "Managing Director & Global Delivery",
     image: "/assets/images/Sachii.webp",
@@ -362,15 +332,6 @@ export const EXECUTIVE_TEAM = [
     fullBio:
       "Sachi Javli oversees global delivery excellence, ISO 9001 quality governance, and program execution across Athena's US, European (Porto), and Critical Manufacturing MES Center of Excellence.",
     linkedin: "https://www.linkedin.com/in/sachi-javli-b6b01523/",
-  },
-  {
-    name: "Chaitra Raviprakash",
-    role: "Director of Manufacturing Systems & Site Head",
-    image: "/assets/images/Media.webp",
-    bio: "Chaitra Raviprakash is the Director of Manufacturing Systems at Athena Technology Solutions with 19+ years of experience driving Critical Manufacturing MES delivery excellence.",
-    fullBio:
-      "Chaitra Raviprakash leads Athena's Manufacturing Systems practice and site operations. With 19+ years of hands-on leadership across CM MES architectures, templatization, and global rollouts, she champions repeatable quality and client success.",
-    linkedin: "https://www.linkedin.com/in/chaitra-raviprakash-21464217/",
   },
 ];
 
