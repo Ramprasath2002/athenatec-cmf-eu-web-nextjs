@@ -304,7 +304,7 @@ export default function Header() {
             ].join(" ")}
           >
             <a
-              href="https://athenatec.com"
+              href="https://athenatec-hero-web-nextjs.vercel.app/"
               className={[
                 "rounded-full px-3 py-1 transition",
                 transparentOverHero
@@ -462,7 +462,7 @@ export default function Header() {
                 className="mt-2 grid grid-cols-2 rounded-md border border-slate-200 bg-slate-100 p-1 text-center text-xs font-semibold"
               >
                 <a
-                  href="https://athenatec.com"
+                  href="https://athenatec-hero-web-nextjs.vercel.app/"
                   onClick={() => setMobileOpen(false)}
                   className="rounded py-2 text-slate-600 transition hover:bg-white hover:text-[#0f2547]"
                 >
