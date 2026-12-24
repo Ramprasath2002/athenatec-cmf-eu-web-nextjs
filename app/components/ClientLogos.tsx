@@ -6,30 +6,16 @@ export type ClientLogo = {
 };
 
 export const logos: ClientLogo[] = [
-  { src: "/assets/Clients/Lumentum.webp", name: "Lumentum" },
-  { src: "/assets/Clients/Conformis.webp", name: "Conformis" },
-  { src: "/assets/Clients/Dexcom.webp", name: "Dexcom" },
-  { src: "/assets/Clients/Edtech.webp", name: "EdTech" },
-  { src: "/assets/Clients/Emcore.webp", name: "EMCORE" },
-  { src: "/assets/Clients/Enovix.webp", name: "Enovix" },
-  { src: "/assets/Clients/Finisar.webp", name: "Finisar" },
-  {
-    src: "/assets/Clients/InnovaFlex_Foundry.webp",
-    name: "InnovaFlex Foundry",
-  },
-  { src: "/assets/Clients/Marki.webp", name: "Marki Microwave" },
-  { src: "/assets/Clients/Miasole.webp", name: "MiaSole" },
-  { src: "/assets/Clients/mission-solar.webp", name: "Mission Solar" },
-  { src: "/assets/Clients/Neophotonics.webp", name: "NeoPhotonics" },
-  { src: "/assets/Clients/Nevro.webp", name: "Nevro" },
-  { src: "/assets/Clients/Penumbra.webp", name: "Penumbra" },
-  { src: "/assets/Clients/PSi-Quantum.webp", name: "PsiQuantum" },
-  {
-    src: "/assets/Clients/View-Dynamic-Glass.webp",
-    name: "View Dynamic Glass",
-  },
-  { src: "/assets/Clients/Raxium.webp", name: "Raxium" },
-  { src: "/assets/Clients/VLAVI.webp", name: "VIAVI Solutions" },
+  { src: "/assets/Clients/Entrgris.webp", name: "Entegris" },
+  { src: "/assets/Clients/Micron.webp", name: "Micron" },
+  { src: "/assets/Clients/Wolfspeed.webp", name: "Wolfspeed" },
+  { src: "/assets/Clients/SK-Siltron.webp", name: "SK siltron" },
+  { src: "/assets/Clients/HRL-Laboratories.png", name: "HRL Laboratories" },
+  { src: "/assets/Clients/Honeywell.webp", name: "Honeywell" },
+  { src: "/assets/Clients/Cochlear.png", name: "Cochlear" },
+  { src: "/assets/Clients/ALRA-LAVAL.webp", name: "Alfa Laval" },
+  { src: "/assets/Clients/Mission solar.webp", name: "Mission Solar Energy" },
+  { src: "/assets/Clients/TDK.webp", name: "TDK" },
 ];
 
 export default function ClientLogos() {
