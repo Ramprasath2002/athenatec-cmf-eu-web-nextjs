@@ -332,6 +332,7 @@ export default function Services() {
         </div>
       </section>
 
+      {/*
       <section className="testimonial-section">
         <h2 className="testimonial-title">Meet Our Happy Customers</h2>
 
@@ -363,6 +364,7 @@ export default function Services() {
           </div>
         </div>
       </section>
+      */}
 
       <section className="cta-section">
         <div className="cta-container">

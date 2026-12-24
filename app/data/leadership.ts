@@ -103,7 +103,7 @@ export const leadershipProfiles: LeaderProfile[] = [
     linkedinUrl: "https://www.linkedin.com/in/tiago-daniel-da-silva-soares-1a698480/",
     group: "leadership",
     photoWidth: "280px",
-    photoAspect: "1 / 1",
+    photoAspect: "4 / 5",
     photoObjectPosition: "center top",
   },
   {

@@ -3,8 +3,12 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
+  Activity,
   ChevronLeft,
   ChevronRight,
+  CircuitBoard,
+  Cog,
+  Cpu,
   Database,
   FileDiff,
   Pause,
@@ -22,11 +26,17 @@ type HeroSlideHighlight = {
   icon: "eco" | "migrator" | "scripting" | "mobility";
 };
 
+type HeroSlideBadge = {
+  label: string;
+  icon: "semiconductor" | "electronics" | "medical" | "discrete";
+};
+
 type HeroSlide = {
   id?: string;
   title: string;
   subtitle?: string;
   desc?: string;
+  badges?: HeroSlideBadge[];
   cta: string;
   link?: string;
   image: string;
@@ -52,8 +62,14 @@ function getTitleVariant(title: string) {
 
 const slides: HeroSlide[] = [
   {
-    title: "Digitizing the Manufacturing Enterprise Since 2011",
-    desc: "Leveraging deep expertise to enhance partnerships and drive long-term manufacturing success.",
+    title: "Digitizing Manufacturing Since 2011.\nAccelerating It with AI.",
+    desc: "Athena combines deep manufacturing domain expertise, proven digital transformation capabilities, and next-generation AI solutions to build smarter factories, accelerate innovation, and drive operational excellence.",
+    badges: [
+      { label: "Semiconductor", icon: "semiconductor" },
+      { label: "Electronics", icon: "electronics" },
+      { label: "Medical Devices", icon: "medical" },
+      { label: "Discrete", icon: "discrete" },
+    ],
     cta: "Discuss your manufacturing roadmap",
     link: "/contact",
     image: "/assets/images/DME.webp",
@@ -88,14 +104,15 @@ const slides: HeroSlide[] = [
     desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
     cta: "Explore MES consulting services",
     link: "/solutions/mes",
-    image: "/assets/images/hero-expertise-mes.jpg",
+    image: "/assets/images/hero-expertise-mes.webp",
   },
   {
+    id: "about-us",
     title: "About Us",
     desc: "Athena is an Industry 4.0 Enterprise Manufacturing Solutions provider, assisting companies and driving their Industry 4.0 roadmap, centered on Digital Transformation.",
     cta: "Meet our manufacturing experts",
     link: "/about",
-    image: "/assets/images/hero-about-us.jpg",
+    image: "/assets/images/hero-about-us.webp",
   },
 
   // {
@@ -258,8 +275,13 @@ export default function HeroCarousel() {
   return (
     <>
       <section
-        className={`hero-carousel relative flex min-h-[42dvh] w-full items-center overflow-hidden sm:min-h-[48dvh] md:min-h-[52dvh] lg:min-h-0 lg:flex-1 ${activeSlide.id === "portugal-expansion" ? "hero-carousel--portugal" : ""
-          }`}
+        className={`hero-carousel relative flex min-h-[42dvh] w-full items-center overflow-hidden sm:min-h-[48dvh] md:min-h-[52dvh] lg:min-h-0 lg:flex-1 ${activeSlide.id === "portugal-expansion" ? "hero-carousel--portugal" : ""} ${
+          activeSlide.id === "about-us" ||
+          activeSlide.id?.toLowerCase().includes("siemens") ||
+          activeSlide.title.toLowerCase().includes("siemens")
+            ? "hero-carousel--no-scrim"
+            : ""
+        }`}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -452,6 +474,14 @@ function renderSlideTitle(slide: HeroSlide) {
         <span>{slide.title}</span>
       </span>
     );
+  }
+
+  if (slide.title.includes("\n")) {
+    return slide.title.split("\n").map((line, lineIndex) => (
+      <span key={lineIndex} className="block">
+        {line}
+      </span>
+    ));
   }
 
   return slide.title.split(/(Faborchestrator(?:\.AI)?)/gi).map((part, i) =>
