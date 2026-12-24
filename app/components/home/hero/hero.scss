@@ -150,26 +150,6 @@
 }
 
 .hero-carousel__scrim {
-  background: linear-gradient(
-    90deg,
-    rgba(2, 10, 36, 0.55) 0%,
-    rgba(4, 18, 48, 0.34) 38%,
-    rgba(4, 18, 48, 0.1) 62%,
-    transparent 80%
-  );
-
-  @media (max-width: 768px) {
-    background: linear-gradient(
-      180deg,
-      rgba(2, 10, 36, 0.52) 0%,
-      rgba(4, 18, 48, 0.38) 65%,
-      rgba(2, 10, 36, 0.55) 100%
-    );
-  }
-}
-
-.hero-carousel--no-scrim .hero-carousel__scrim,
-.hero-carousel--siemens-live .hero-carousel__scrim {
   background: transparent;
 }
 
@@ -212,7 +192,13 @@
   width: fit-content;
   min-width: 0;
   max-width: min(100%, 560px);
-  padding: 0.5rem 0;
+  padding: clamp(1.15rem, 2vw, 1.6rem);
+  border-radius: 18px;
+  background: rgba(4, 18, 48, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(2, 10, 36, 0.24);
 }
 
 .hero-carousel__content-shell--wide {
@@ -321,11 +307,10 @@
   width: 100%;
   max-width: 34rem;
   font-family: "OutfitMedium", sans-serif;
-  font-weight: 600;
   font-size: clamp(1rem, 0.88rem + 0.42vw, 1.3rem);
   line-height: 1.62;
-  color: #17ace4;
-  text-shadow: none;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(2, 10, 36, 0.65);
 }
 
 .hero-carousel__desc--siemens {
