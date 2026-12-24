@@ -1,0 +1,538 @@
+@use "../../styles/abstracts/mixins" as *;
+.about-page {
+  font-family: "outfitRegular", sans-serif;
+ 
+   .achievements {
+    background: #f4f6f8;
+    padding: 80px 0;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 60px;
+  }
+
+   .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+
+  .about-text h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  .about-text p {
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 16px;
+    font-size: 17px;
+  }
+
+  .about-image {
+    position: relative;
+    height: 400px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .img {
+    object-fit: cover;
+  }
+
+   .journey-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+  }
+
+  .journey-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  .journey-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: 0.3s ease;
+  }
+
+  .journey-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .card-img {
+    position: relative;
+    height: 200px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .journey-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .journey-card p {
+    font-size: 16px;
+    color: #666;
+  }
+
+   .vision-section {
+    background: #f4f6f8;
+    padding: 40px 0;
+  }
+
+  .vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .vision-image {
+    position: relative;
+    height: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .vision-content h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .vision-content p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 17px;
+    margin-bottom: 16px;
+  }
+
+   .services-section {
+    background: #f4f6f8;
+    padding: 80px 0;
+  }
+
+  .small-heading {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .big-heading {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .section-desc {
+    max-width: 800px;
+    color: #555;
+    margin-bottom: 50px;
+  }
+
+   .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+   .service-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transition: 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .card-top {
+    position: relative;
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 25px;
+    color: white;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.75),
+      rgba(0, 0, 0, 0.2)
+    );
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  .see-more {
+    margin-top: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .see-more svg {
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover .see-more svg {
+    transform: translateX(6px);
+  }
+
+   .customers-section {
+    padding: 80px 0;
+    background: #ffffff;
+  }
+
+  .customers-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 60px;
+  }
+
+  .customers-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 30px 20px;
+    align-items: center;
+  }
+
+  .customer-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .customer-logo-media {
+    position: relative;
+    width: 130px;
+    height: 63px;
+  }
+
+  .customer-logo-media img {
+    object-fit: contain;
+    opacity: 0.8;
+    transition: 0.3s ease;
+  }
+
+  .customer-logo:hover .customer-logo-media img {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+   .about-testimonial-section {
+    padding: 80px 0;
+    background: #f4f6f8;
+
+    .testimonial-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 50px;
+    }
+
+    .testimonial-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s ease;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.04),
+        0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 60px 20px 60px;
+    }
+    .card-header h4 {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .testimonial-logo-frame {
+      position: relative;
+      width: 120px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .testimonial-logo-frame img {
+      object-fit: contain;
+    }
+    .card-body {
+      padding: 40px 60px;
+      text-align: left;
+    }
+
+    .card-body p {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #222;
+
+      white-space: pre-line;
+    }
+
+ .card-footer {
+  background: #15356e;
+  color: white;
+  padding: 24px 60px;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+}
+
+.card-footer strong {
+  font-size: 16px;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.card-footer span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+  }
+
+ 
+  }
+ 
+@include laptop {
+
+  .about-page .container {
+    width: 92%;
+  }
+
+  .about-page .hero {
+    height: 480px;
+  }
+
+  .about-page .hero h1 {
+    font-size: 36px;
+  }
+
+  .about-page .about-grid,
+  .about-page .vision-grid {
+    gap: 40px;
+  }
+
+  .about-page .journey-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-page .customers-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+ 
+@include tablet {
+
+  .about-page .hero {
+    height: 420px;
+  }
+
+  .about-page .hero h1 {
+    font-size: 32px;
+  }
+
+  .about-page .hero p {
+    font-size: 18px;
+  }
+
+  .about-page .about-grid,
+  .about-page .vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-page .customers-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-page .card-top {
+    height: 260px;
+  }
+
+  .about-page .about-testimonial-section .card-header,
+  .about-page .about-testimonial-section .card-body,
+  .about-page .about-testimonial-section .card-footer {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+
+ 
+@include mobile {
+
+  .about-page .hero {
+    height: 350px;
+    padding: 0 20px;
+  }
+
+  .about-page .hero h1 {
+    font-size: 26px;
+  }
+
+  .about-page .hero p {
+    font-size: 16px;
+  }
+
+  .about-page .section-title,
+  .about-page .journey-title,
+  .about-page .testimonial-title,
+  .about-page .customers-title {
+    font-size: 24px;
+  }
+
+  .about-page .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .customers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-page .card-top {
+    height: 220px;
+  }
+
+  .about-page .about-image,
+  .about-page .vision-image {
+    height: 260px;
+  }
+
+  .about-page .about-testimonial-section .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .about-page .about-testimonial-section .testimonial-logo-frame {
+    height: 40px;
+  }
+
+  .about-page .about-testimonial-section .card-body {
+    padding: 30px 25px;
+  }
+
+  .about-page .about-testimonial-section .card-footer {
+    padding: 20px 25px;
+    min-height: auto;
+  }
+
+ 
+}
+
+
+ 
+@include mobile {
+
+  .about-page .hero {
+    height: 300px;
+  }
+
+  .about-page .hero h1 {
+    font-size: 22px;
+  }
+
+  .about-page .hero p {
+    font-size: 14px;
+  }
+
+  .about-page .container {
+    width: 99%;
+  }
+
+  .about-page .journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .about-page .about-testimonial-section .card-body p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .about-page .card-title {
+    font-size: 18px;
+  }
+
+  .about-page .vision-content h3 {
+    font-size: 22px;
+  }
+
+  .about-page .big-heading {
+    font-size: 22px;
+  }
+}

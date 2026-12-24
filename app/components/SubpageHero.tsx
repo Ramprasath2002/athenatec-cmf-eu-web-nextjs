@@ -20,7 +20,7 @@ export default function SubpageHero({
   ctaHref,
 }: SubpageHeroProps) {
   return (
-    <section className="border-b border-slate-200 bg-[#f8fafc] py-14 sm:py-20">
+    <section className="border-b border-slate-200 bg-[#f8fafc] pt-28 pb-14 sm:pt-32 sm:pb-20">
       <div className="eu-container grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="space-y-5 lg:col-span-7">
           <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0092d6]">

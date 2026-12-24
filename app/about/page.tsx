@@ -1,126 +1,404 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import SubpageHero from "../components/SubpageHero";
-import AboutWhatWeDo from "../components/AboutWhatWeDo";
-import LeadershipShowcase from "../components/LeadershipShowcase";
-import { SITE_INFO } from "@/lib/site";
+import "./about.scss";
+import { logos } from "../components/ClientLogos";
+import ScrollReveal from "@/app/components/ScrollReveal";
+import CTASection from "@/app/components/CTASection";
+import AboutHero from "./AboutHero";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Athena",
+export const metadata: Metadata = buildMetadata({
+  title: "About Athenatec | MES, PLM & Smart Factory Experts",
   description:
-    "Learn about Athena Technology Solutions Europe (Athena Technology, Unipessoal, Lda. in Maia, Porto), our ISO 9001 heritage since 2011, and our Critical Manufacturing MES leadership.",
-};
-
-const milestones = [
-  {
-    year: "2011",
-    title: "Founded in Fremont, California",
-    desc: "Established to deliver deep manufacturing execution engineering for high-tech and regulated manufacturers.",
-  },
-  {
-    year: "2017",
-    title: "ISO 9001 Quality Certification",
-    desc: "Achieved ISO 9001 certification, formalizing rigorous quality management and continuous improvement across delivery.",
-  },
-  {
-    year: "2020+",
-    title: "Critical Manufacturing Premier CoE",
-    desc: "Scaled beyond 200+ specialists with a dedicated Center of Excellence for Critical Manufacturing MES implementations and upgrades.",
-  },
-  {
-    year: "2026",
-    title: "European Hub Opened in Maia, Porto",
-    desc: "Incorporated Athena Technology, Unipessoal, Lda. in Portugal to deliver nearshore European CM MES transformation.",
-  },
-];
+    "Athenatec is a trusted MES implementation partner providing PLM, smart factory solutions, and digital transformation for global manufacturers since 2011.",
+  path: "/about",
+  image: "/assets/images/aboutus.webp",
+  keywords: [
+    "MES implementation partner",
+    "smart factory experts",
+    "Industry 4.0 consulting",
+    "manufacturing technology experts",
+  ],
+});
 
 export default function AboutPage() {
+  const journey = [
+    {
+      year: "2011",
+      title: "Established Foundations in Fremont California",
+      image:
+        "/assets/images/businessman-suit-putting-last-piece-pyramid-using-wooden-blocks-500x500.webp",
+    },
+    {
+      year: "2015",
+      title: "Expanding Capabilities",
+      image:
+        "/assets/images/standard-quality-control-collage-concept-500x500.webp",
+    },
+    {
+      year: "2017",
+      title: "Achieved ISO 9001 Certification",
+      image:
+        "/assets/images/iso-9001-concept-quality-control-management-iso-9001-500x500.webp",
+    },
+    {
+      year: "2020",
+      title: "Global Growth and Expanded Expertise",
+      image:
+        "/assets/images/global-business-adventures-expanding-horizons-with-international-connections-diverse-professional-500x500.webp",
+    },
+  ];
+  const services = [
+    {
+      title: "Semiconductor",
+      slug: "semiconductor",
+      image: "/assets/images/Chip-Hand-Cropped.webp",
+      desc: "Athena offers comprehensive PLM, MES, CMMS, and analytics services for the semiconductor industry, partnering with clients to deliver top solutions.",
+    },
+    {
+      title: "Electronics",
+      slug: "electronics",
+      image:
+        "/assets/images/neon-motherboard-background-scaled-e1724922449899.webp",
+      desc: "Athena's MES Solutions for the Electronics Industry streamline high-volume production, ensuring product quality and high yield through efficient PCB, PCBA, Mechanical Assembly, box-build, and testing processes.",
+    },
+    {
+      title: "MED Devices",
+      slug: "medical-devices",
+      image:
+        "/assets/images/close-up-medical-orthodontist-equipment-modern-bright-office-scaled-e1724922792409.webp",
+      desc: "Athena's proven expertise in medical device manufacturing and rapid implementations helps customers innovate, cut costs, and achieve high-quality products",
+    },
+    {
+      title: "LED / Battery Manufacturing",
+      slug: "led-battery-manufacturing",
+
+      image:
+        "/assets/images/futuristic-time-machine-scaled-e1724923036586.webp",
+      desc: "Athena excels in addressing complex manufacturing challenges with rapid implementation, delivering a robust, integrated, and scalable data-centric enterprise.",
+    },
+    {
+      title: "Solar",
+      slug: "solar",
+      image:
+        "/assets/images/beautiful-alternative-energy-plant-with-solar-panels-scaled-e1724923416271.webp",
+      desc: "Solar manufacturing's complexities, such as Applied Materials and SPC, demand advanced analytics and continuous experimentation. Athena's expertise and passion position us to effectively tackle these challenges.",
+    },
+  ];
+  const testimonials = [
+    {
+      company: "PsiQuantum",
+      name: "Alameda-Basora M",
+      role: "Manager, Operations Data Software - PsiQuantum",
+      image: "/assets/Clients/PSi-Quantum.webp",
+      text: `We partnered with Athenatec to develop and scale our Manufacturing Execution System (MES) as our operations rapidly evolved from tracking individual wafers and decoupled processes to managing multiple production lines, diverse subassembly SKUs, and complex downstream workflows. Athenatec demonstrated a strong understanding of our requirements and consistently delivered high-quality solutions on time. Their ability to quickly develop API services enabled seamless integration between our engineering systems and their manufacturing platform, significantly improving operational efficiency while supporting our custom requirements. What stands out most is their team’s experience and adaptability. They are reliable, responsive, and collaborative, helping us navigate challenges and resolve complex issues. Athenatec has been a critical partner in scaling our manufacturing capabilities. I would strongly recommend them to any organization configuring, implementing, or optimizing an MES system.`,
+    },
+    {
+      company: "InnovaFlex Foundry",
+      name: "Jon Baker",
+      role: "IT Manager – InnovaFlex Foundry",
+      image: "/assets/Clients/InnovaFlex_Foundry.webp",
+      text: `Athena provides expertise in MES and beyond.  They have proven extremely easy to work with, offering project management, SW development, integration, support and expertise ensuring projects are completed successfully.  I strongly recommend Athena for MES implementations or Opcenter upgrades.`,
+    },
+    {
+      company: "Dexcom",
+      name: "Wei Wu",
+      role: "Senior Manager, IT",
+      image: "/assets/Clients/Dexcom.webp",
+      text: `“I strongly recommend Athena based on their exceptional performance and successful completion of our recent Camstar v8.9 launch. Their dedication, expertise, and professionalism have greatly contributed to the success of our project and have exceeded our expectations.
+Throughout the project, Athena demonstrated an in-depth understanding of our unique requirements and objectives. They showcased their comprehensive knowledge of manufacturing processes, industry best practices, and Camstar latest version 8.9 solutions. Their ability to translate our complex needs into an efficient and tailored manufacturing execution system was truly remarkable. We have experienced improved productivity, streamlined workflows, enhanced quality control, and real-time visibility into our manufacturing processes. Their commitment to transparency and open communication fostered a strong working relationship, allowing us to have full confidence in their abilities.
+Moreover, the post-implementation hypercare support provided by Athena has been exceptional. They have been responsive to our ongoing needs, promptly addressing any questions or concerns that arise. Their dedication to customer satisfaction and their commitment to ensuring the software’s continued optimal performance are highly commendable`,
+    },
+    {
+      company: "Viavi",
+      name: "Viavi",
+      role: "",
+      image: "/assets/Clients/VLAVI.webp",
+      text: `Through Athena’s exhaustive efforts and deep domain expertise, we were able to implement a ‘Viavi Aligned Solution’ that met our complex MES System requirements. This was done via streamlined manufacturing processes, user friendly UI/ UX, seamless integration with our factory equipment / metrology and a single source for factory insights. Athena utilized Industry 4.0 foundations and architected a cookie-cutter approach that is ready for all our global factories.`,
+    },
+    {
+      company: "MiaSolé Hi-Tech",
+      name: "Siva Papaiya",
+      role: "Senior Director, MiaSolé Hi-Tech",
+      image: "/assets/Clients/Miasole.webp",
+      text: `Athena team has unrivalled proficiency in manufacturing and their commitment towards successful execution has been a very positive experience.`,
+    },
+    {
+      company: "GLO-USA",
+      name: "GLO-USA",
+      role: "",
+      image: "/assets/Clients/GLO-USA.webp",
+      text: `Great partnership with Athena! We appreciate Athena’s consistent dedication, attention to detail and innovative approach in delivering a Shop Floor Management solution that is enabling better visibility of our manufacturing resulting in improvements in both product quality and cost.`,
+    },
+    {
+      company: "Nevro",
+      name: "Alonso Moya",
+      role: "Site Director, Nevro",
+      image: "/assets/Clients/Nevro.webp",
+      text: `Having a commercial partner is vital for an exemplary, seamless implementation, and throughout the development and setup of MES in Nevro Costa Rica, Athena has been a critical piece. With high support for our needs, Athena was always proactive in looking for critical and strategic solutions to the Business’s needs and taking care of the integrity and structure of the systems. It was a satisfactory experience to our liking due to all the knowledge transmitted during this journey of implementing MES in our plant.
+An excellent partner for us.`,
+    },
+    {
+      company: "Emcore",
+      name: "Jamie Lohrungruang",
+      role: "VP of Information Technology",
+      image: "/assets/Clients/Emcore.webp",
+
+      text: `We were very fortunate to have found Athena as they helped us turnaround our Opcenter Semi 8.9 MES project after our initial attempt working with a different Solution Integrator was unsuccessful. Their expertise of the OpCenter product along with their experience in semiconductor allowed them to help us completely change the design of the solution to better leverage best practices and meet our business needs. We cannot be happier working with Athena, and can see that they went above and beyond what was documented to make sure we are happy with the solution. They really came through for us. You will not be disappointed working with them.`,
+    },
+    {
+      company: "Marki Microwave",
+      name: "Marki Microwave",
+      role: "",
+      image: "/assets/Clients/Marki.webp",
+      text: `We reviewed several MES suppliers and selected our MES / APS platform as the best fit for Marki Microwave. Selecting the platform is part of the journey but a successful implementation requires an experienced system integrator.
+We chose Athena Technologies as our implementation partner as they had several successful implementations in electronics and medical device manufacturing. The company resourced our project with an experienced project manager and technical team who were flexible and collaborated well with our small internal team to ensure we get the solution that fits the needs of our manufacturing operations. We used a phase and sprint approach to complete our implementation in a 9-month time frame.
+We will continue to work together with Athena to carry out continuous process improvement and harmonization to deliver greater efficiency and quality to meet our customers’ demands today and well into the more digital future.`,
+    },
+    {
+      company: "Conformis",
+      name: "Conformis",
+      role: "",
+      image: "/assets/Clients/Conformis.webp",
+      text: `A few years ago, Conformis was looking for a boutique Camstar consulting SI. Athena was selected and has continuously delivered on all projects, There was no red tape. as with larger organizations, and while still receiving all the proper documentation and validation.
+“I am happy to consider Athena a Conformis partner”.`,
+    },
+    {
+      company: "Neophotonics",
+      name: "Aim Khan",
+      role: "CIO / VP Neophotonics",
+      image: "/assets/Clients/Neophotonics.webp",
+      text: `Athena consistently exceeds our business targets, overcomes challenges and goes the extra mile.~ Great Company, Excellent Team and Partner.`,
+    },
+  ];
+
   return (
-    <>
-      <SubpageHero
-        eyebrow="About Athena · European Union"
-        title="Critical Manufacturing MES Expertise, Anchored in Portugal"
-        description="Founded in 2011 and operating across Europe through Athena Technology, Unipessoal, Lda. in Maia, Porto—combining boutique engineering agility with enterprise-scale CM MES execution."
-        image="/assets/images/about-hero.jpg"
-        ctaLabel="Connect with Our Team"
-        ctaHref="/contact"
-      />
-
-      {/* Overview Section */}
-      <section className="border-b border-slate-200 bg-white py-20">
-        <div className="eu-container grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0092d6]">
-              <span className="h-px w-6 bg-[#0092d6]" />
-              <span>Who We Are</span>
+    <div className="about-page">
+      <AboutHero />
+      <section className="achievements">
+        <div className="container">
+          <h2 className="section-title">Manufacturing Technology Expertise. Built on Experience</h2>
+          <div className="about-grid">
+            <div className="about-text">
+              <h3>About Us</h3>
+              <p>
+                Since 2011, Athena Technology Solutions has helped manufacturers address complex technology and operational challenges through practical manufacturing expertise and enterprise technology solutions.
+                We work at the intersection of manufacturing operations and enterprise technology, helping organizations connect engineering, production, quality and business systems.
+              </p>
+              <p>
+                Our experience spans MES, PLM, ERP and Smart Factory technologies, supporting manufacturers as they modernize operations, improve visibility and build scalable digital foundations.
+                With our global presence and dedicated Centers of Excellence, we bring together industry knowledge, technology capabilities and delivery experience to support manufacturing transformation from concept through execution.
+              </p>
             </div>
-            <h2 className="text-3xl font-bold leading-tight text-[#0f2547] sm:text-4xl">
-              Your Trusted European Critical Manufacturing MES Partner
-            </h2>
-            <p className="text-base leading-relaxed text-slate-600">
-              Athena Technology Solutions delivers dedicated Critical Manufacturing MES
-              implementations, multi-site templates, and platform upgrades for high-tech and
-              regulated plants. From our Portuguese hub in Maia, Porto (
-              <strong className="font-semibold text-[#0f2547]">{SITE_INFO.legalEntity}</strong>
-              ), we pair deep CM MES expertise with ISO 9001 quality governance and GDPR compliance.
-            </p>
-            <div className="grid grid-cols-2 gap-4 pt-2">
-              <div className="rounded-xl border border-slate-200 bg-[#f8fafc] p-5">
-                <p className="text-2xl font-bold text-[#0f2547]">200+</p>
-                <p className="mt-1 text-xs font-medium text-slate-500">
-                  Engineers &amp; MES Specialists Globally
-                </p>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-[#f8fafc] p-5">
-                <p className="text-2xl font-bold text-[#0f2547]">ISO 9001</p>
-                <p className="mt-1 text-xs font-medium text-slate-500">
-                  Certified Quality Delivery Process
-                </p>
-              </div>
+
+            <div className="about-image">
+              <Image
+                src="/assets/images/about-industry-4.0.png"
+                alt="Athenatec Manufacturing Technology Expertise, Industry 4.0 Implementation, MES PLM ERP Integration, Smart Factory Transformation"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-contain"
+              />
             </div>
           </div>
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#f8fafc] p-2">
-              <div className="relative h-[380px] overflow-hidden rounded-lg">
-                <Image
-                  src="/assets/images/Porto-River-Digital-Panorama.webp"
-                  alt="Athena Technology European Hub Maia Porto"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <AboutWhatWeDo />
+          <h3 className="journey-title">Our Journey of Growth & Excellence</h3>
 
-      {/* Milestones Timeline */}
-      <section className="border-b border-slate-200 bg-white py-20">
-        <div className="eu-container">
-          <div className="mx-auto mb-14 max-w-2xl text-center space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0092d6]">
-              Our Journey
-            </p>
-            <h2 className="text-3xl font-bold text-[#0f2547] sm:text-4xl">
-              15+ Years of Proven Manufacturing Heritage
-            </h2>
-          </div>
-
-          <div className="grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
-            {milestones.map((m) => (
-              <div key={m.year} className="bg-white p-7 transition hover:bg-[#f8fafc]">
-                <span className="font-mono text-2xl font-bold text-[#0092d6]">{m.year}</span>
-                <h3 className="mt-3 text-lg font-bold text-[#0f2547]">{m.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{m.desc}</p>
+          <div className="journey-grid">
+            {journey.map((item, i) => (
+              <div key={i} className="journey-card">
+                <div className="card-img">
+                  <Image
+                    src={item.image}
+                    alt={item.year}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    className="img"
+                  />
+                </div>
+                <h4>{item.year}</h4>
+                <p>{item.title}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
+      <section className="vision-section">
+        <div className="container vision-grid">
+          <div className="vision-image">
+            <Image
+              src="/assets/images/our-mission.webp"
+              alt="Vision"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="img"
+            />
+          </div>
 
-      <LeadershipShowcase />
-    </>
+          <div className="vision-content">
+            <h3>Our Vision & Mission</h3>
+            <p>
+              At Athena, we aspire to be a trusted leader in the realms of IIoT
+              and Industry 4.0. Our goal is to empower businesses by digitally
+              connecting their enterprises, enabling them to thrive in an
+              increasingly competitive landscape.
+            </p>
+            <p>
+              We are committed to delivering transformative digital
+              manufacturing solutions that enhance operational efficiency and
+              drive innovation.
+            </p>
+            <p>
+              Through our dedication to excellence and passion for technology,
+              we aim to redefine the future of manufacturing.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="services-section">
+        <div className="container">
+          <h4 className="small-heading">What we do</h4>
+          <h2 className="big-heading">
+            Comprehensive Solutions and Tailored Services
+          </h2>
+          <p className="section-desc">
+            The core of our practice includes a full Suite of Professional
+            Services, implementing integrated PLM, MES, ERP, CMMS, and Smart
+            Factory Analytics, as well as Managed Services tailored to fit
+            Customer needs.
+          </p>
+          <div className="services-grid">
+            {services.map((item) => (
+              <Link
+                key={item.slug}
+                href="/critical-manufacturing-mes"
+                className="service-card"
+              >
+                <div
+                  className="card-top"
+                  style={{
+                    backgroundImage: `url(${item.image})`,
+                  }}
+                >
+                  <div className="overlay" />
+                  <div className="card-content">
+                    <h3 className="card-title">{item.title}</h3>
+                    <p className="card-desc">{item.desc}</p>
+
+                    <div className="see-more">
+                      <span>View {item.title} MES expertise</span>
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                      >
+                        <path
+                          d="M5 12H19M19 12L13 6M19 12L13 18"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="border-y border-slate-200 bg-[#f4f8fc] py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center space-y-1.5">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#17ace4]">
+              Trusted By Industry Leaders
+            </span>
+            <h2 className="text-2xl font-bold text-[#15356e] sm:text-3xl">Our Customers</h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+            {logos
+              .filter((logo) => logo.src.trim() !== "")
+              .map((logo, index) => (
+                <div
+                  key={index}
+                  className="flex h-24 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs transition hover:border-[#17ace4]/50 hover:shadow-sm"
+                >
+                  <div className="relative h-14 w-full">
+                    <Image
+                      src={logo.src}
+                      alt={logo.name}
+                      fill
+                      sizes="180px"
+                      className="object-contain"
+                      quality={85}
+                    />
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-testimonial-section">
+        <div className="container">
+          <ScrollReveal>
+            <h2 className="testimonial-title">Testimonial</h2>
+          </ScrollReveal>
+
+          <div className="testimonial-grid">
+            {testimonials.map((item, i) => (
+              <ScrollReveal key={i} delay={i * 0.1}>
+                <div className="testimonial-card">
+                  <div className="card-header">
+                    <div className="company-info">
+                      <h4>{item.company}</h4>
+                    </div>
+
+                    {item.image && (
+                      <div className="testimonial-logo-frame">
+                        <Image
+                          src={item.image}
+                          alt={item.company}
+                          fill
+                          sizes="120px"
+                          className="object-contain"
+                          quality={80}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="card-body">
+                    <p>{item.text}</p>
+                  </div>
+
+                  <div className="card-footer">
+                    <strong>{item.name || ""}</strong>
+                    {item.role && <span>{item.role}</span>}
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTASection
+        title={
+          <>
+            A New <br /> Requirement?
+          </>
+        }
+        description="Connect us for expert solutions in MES, PLM, ERP, and more. Reach out today."
+        buttonText="Contact Us"
+        buttonLink="/contact"
+        note="We typically respond within 24 hours."
+        backgroundImage="/assets/images/new-req.webp"
+      />
+    </div>
   );
 }

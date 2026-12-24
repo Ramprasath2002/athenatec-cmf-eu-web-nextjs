@@ -1,0 +1,69 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { internalHref } from "@/lib/seo";
+
+interface CTAProps {
+  title: React.ReactNode;
+  description: string;
+  buttonText: string;
+  buttonLink: string;
+  note?: string;
+  backgroundImage: string;
+}
+
+export default function CTASection({
+  title,
+  description,
+  buttonText,
+  buttonLink,
+  note,
+  backgroundImage,
+}: CTAProps) {
+  return (
+ <section className="py-20 bg-gray-100">
+  <div className="relative mx-auto max-w-[1200px] h-[300px] rounded-3xl overflow-hidden m-5  ">
+
+     <Image
+      src={backgroundImage}
+      alt="CTA Background" 
+      fill
+      sizes="(max-width: 1200px) 100vw, 1200px"
+      className="object-cover"
+    />
+
+     <div className="absolute inset-0 bg-black/55" />
+
+     <div className="relative z-10 flex h-full items-center justify-center text-center px-6">
+      <div className="max-w-2xl text-white">
+
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
+          {title}
+        </h2>
+
+        <p className="text-sm md:text-base mb-6 opacity-95">
+          {description}
+        </p>
+
+        <Link
+          href={internalHref(buttonLink)}
+          className="inline-block rounded-full border-2 border-[#38bdf8] bg-[#38bdf8] px-8 py-3 font-semibold text-[#061428] transition-all duration-300 hover:-translate-y-1 hover:border-white hover:shadow-[0_0_24px_rgba(56,189,248,0.55)]"
+        >
+          {buttonText}
+        </Link>
+
+        {note && (
+          <p className="mt-4 text-xs opacity-80">
+            {note}
+          </p>
+        )}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  );
+}

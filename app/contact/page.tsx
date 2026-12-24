@@ -1,113 +1,207 @@
-import type { Metadata } from "next";
-import { Mail, MapPin, ShieldCheck, ExternalLink } from "lucide-react";
-import SubpageHero from "../components/SubpageHero";
-import PortugalContactForm from "../components/PortugalContactForm";
-import { SITE_INFO } from "@/lib/site";
+import { Metadata } from "next";
+import { Mail, Phone, MapPin } from "lucide-react";
+import HeroSection from "@/app/components/HeroSection";
+import Link from "next/link";
+import ContactForm from "@/app/components/forms/ContactForm";
+import { buildContactPageSchema, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
+export const metadata: Metadata = buildMetadata({
+  title: "Contact Athenatec | MES & Smart Factory Experts",
   description:
-    "Contact Athena Technology, Unipessoal, Lda. in Moreira, Maia, Porto, Portugal for Critical Manufacturing MES implementation, version upgrades, and multi-site rollouts.",
-};
+    "Get in touch with Athenatec for MES, PLM, and smart manufacturing solutions. Contact our global teams in the US and India for rapid response.",
+  path: "/contact",
+  image: "/assets/images/contactus.webp",
+});
 
 export default function ContactPage() {
+  const contactPageSchema = buildContactPageSchema();
+
   return (
     <>
-      <SubpageHero
-        eyebrow="European Hub · Contact Desk"
-        title="Connect with Our Porto CM MES Desk"
-        description="Headquartered in Maia, Porto, Portugal—our Critical Manufacturing MES team supports European manufacturers with greenfield implementations, version upgrades, and multi-site templates."
-        image="/assets/images/contact-hero.jpg"
-        ctaLabel="Send an Inquiry"
-        ctaHref="#inquiry-form"
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactPageSchema),
+        }}
+      />
+      <HeroSection
+        title="Contact"
+        description="Leave us a little info, and we'll be in touch."
+        image="/assets/images/contactus.webp"
+        align="center"
+        buttonText="Send us an Email"
+        buttonLink="mailto:info@athenatec.com"
       />
 
-      <section id="inquiry-form" className="bg-white py-16">
-        <div className="eu-container grid gap-12 lg:grid-cols-12">
-          {/* Contact Details */}
-          <div className="space-y-6 lg:col-span-5">
+      <section className="bg-gray-50 py-20 px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+          <div className="space-y-10">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0092d6]">
-                Portugal Hub
-              </span>
-              <h2 className="mt-1 text-2xl font-bold text-[#0f2547] sm:text-3xl">
-                {SITE_INFO.legalEntity}
+              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                Get in Touch
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Our European legal entity and Critical Manufacturing MES Center of Excellence in
-                Maia, Porto serves clients across Portugal, Germany, France, the Nordics, and wider
-                Europe.
+              <p className="text-gray-600 text-lg leading-relaxed">
+                Have questions or need support? Our team will get back to you
+                within 1–2 business days.
               </p>
             </div>
 
-            <div className="space-y-5 rounded-xl border border-slate-200 bg-[#f8fafc] p-6">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#0092d6]">
-                  <MapPin size={19} />
-                </div>
-                <div className="text-sm">
-                  <p className="font-bold text-[#0f2547]">European Legal Address</p>
-                  <p className="mt-0.5 text-slate-600">{SITE_INFO.addressLine1}</p>
-                  <p className="text-slate-600">{SITE_INFO.addressLine2}</p>
-                  <p className="text-slate-600">{SITE_INFO.postalCity}</p>
-                  <a
-                    href={SITE_INFO.mapUrl}
+            <div className="space-y-6">
+              <div className="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                <MapPin className="text-[#17ace4]" size={28} />
+                <div>
+                  <h3 className="font-semibold text-gray-900 text-lg">Headquarters</h3>
+                  <Link
+                    href="https://maps.app.goo.gl/HF6t3r3L8aRoPsYy7"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#0092d6] hover:underline"
+                    className="text-gray-600 mt-1 hover:text-[#17ace4] hover:underline"
                   >
-                    <span>View on Google Maps</span>
-                    <ExternalLink size={12} />
-                  </a>
+                    859 Corporate Way <br />
+                    Fremont, California 94539, <br />
+                    United States
+                  </Link>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#0092d6]">
-                  <Mail size={19} />
-                </div>
-                <div className="text-sm">
-                  <p className="font-bold text-[#0f2547]">Email Inquiries</p>
-                  <a
-                    href={`mailto:${SITE_INFO.email}`}
-                    className="font-medium text-[#0092d6] hover:underline"
-                  >
-                    {SITE_INFO.email}
-                  </a>
+              <div className="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                <Phone className="text-[#17ace4]" size={28} />
+                <div>
+                  <h3 className="font-semibold text-gray-900 text-lg">Enquiries</h3>
+                 <div className="mt-2 space-y-1 text-gray-600">
+  <div>
+     USA:
+    <Link href="tel:+15106870900" className="hover:text-[#17ace4] transition">
+      +1 510-687-0900
+    </Link>
+  </div>
+
+  <div>
+    Chennai:
+    <Link href="tel:+917401411122" className="ml-1 hover:text-[#17ace4] transition">
+      +91 74014 11122
+    </Link>
+    {" / "}
+    <Link href="tel:+914422650558" className="hover:text-[#17ace4] transition">
+      044-22650558
+    </Link>
+  </div>
+
+  <div>
+    Bengaluru:
+    <Link href="tel:+918023484120" className="ml-1 hover:text-[#17ace4] transition">
+      080-2348-4120
+    </Link>
+  </div>
+
+  <div>
+     Hyderabad:
+     <Link href="tel:+914040044369" className="hover:text-[#17ace4] transition">
+      +91 40400 44369
+    </Link>
+  </div>
+</div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#0092d6]">
-                  <ShieldCheck size={19} />
-                </div>
-                <div className="text-sm">
-                  <p className="font-bold text-[#0f2547]">Entity Registration &amp; Quality</p>
-                  <p className="text-slate-600">NIPC / Tax ID: {SITE_INFO.nipc}</p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    ISO 9001 Certified Delivery · GDPR Compliant
-                  </p>
+              <div className="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                <Mail className="text-[#17ace4]" size={28} />
+                <div>
+                  <h3 className="font-semibold text-gray-900 text-lg">Email Us</h3>
+                  <Link href="mailto:info@athenatec.com"
+                    className="block mt-2 hover:text-[#17ace4] hover:underline transition">
+                    info@athenatec.com
+                  </Link>
                 </div>
               </div>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs text-slate-600">
-              <p className="font-bold text-[#0f2547]">Global Headquarters (USA):</p>
-              <p className="mt-1">{SITE_INFO.usHq}</p>
-              <p className="mt-0.5">Phone: {SITE_INFO.usPhone}</p>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="rounded-xl border border-slate-200 bg-white p-7 sm:p-8 lg:col-span-7">
-            <h3 className="mb-1.5 text-xl font-bold text-[#0f2547]">
-              Request a Critical Manufacturing MES Consultation
-            </h3>
-            <p className="mb-6 text-xs text-slate-500">
-              Complete the form below and an Athena CM MES architect will respond within one
-              business day.
-            </p>
-            <PortugalContactForm />
+          {/* ── ContactForm: CF7 endpoint is hardcoded inside the component ── */}
+          <div className="bg-white p-10 rounded-3xl shadow-xl">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+              Send Us a Message
+            </h2>
+            <ContactForm
+              inquiryOptions={[
+                "Critical Manufacturing MES",
+                "PLM Solution",
+                "Enterprise ERP",
+                "Cyber Security",
+                "MES Support",
+              ]}
+              pageName="Contact Page"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-gray-100 py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-gray-900">Other Locations</h2>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col border-t-4 border-[#17ace4]">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-semibold text-lg text-gray-900">European Office (Portugal):</h3>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#17ace4] bg-[#17ace4]/10 px-2.5 py-1 rounded-full">
+                  Europe Hub
+                </span>
+              </div>
+              <p className="font-medium text-gray-900 mb-1 text-sm">
+                Athena Technology, Unipessoal, Lda.
+              </p>
+              <p className="text-gray-600 leading-relaxed text-sm">
+                Rua Engenheiro Frederico Ulrich, 2650, lote 8 <br />
+                (Edifício Evolutis, piso 3) <br />
+                4470-605 Moreira, Maia, Portugal <br />
+                <span className="text-xs text-gray-400 mt-1 inline-block">NIPC n.º 519497619</span>
+              </p>
+              <a
+                href="https://maps.google.com/?q=Edif%C3%ADcio+Evolutis,+Rua+Engenheiro+Frederico+Ulrich+2650,+4470-605+Moreira,+Maia,+Portugal"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto pt-6 inline-flex items-center gap-2 text-[#1c4584] font-medium hover:text-[#17ace4] transition"
+              >
+                → View Map
+              </a>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col">
+              <h3 className="font-semibold text-lg text-gray-900 mb-4">Opcenter Excellence Center:</h3>
+              <p className="text-gray-600 leading-relaxed text-sm">
+                Edifice, 2nd Floor, F186 BEL Layout, Bharath Nagar, 1st Main Road,
+                East West College Road, Anjana Nagar, Magadi Road, Bangalore 560091
+              </p>
+              <a href="https://maps.app.goo.gl/8HdSooHUkBKTqr9JA" target="_blank"
+                className="mt-auto pt-6 inline-flex items-center gap-2 text-[#1c4584] font-medium hover:text-[#17ace4] transition">
+                → View Map
+              </a>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col">
+              <h3 className="font-semibold text-lg text-gray-900 mb-4">PLM/ERP Center:</h3>
+              <p className="text-gray-600 leading-relaxed text-sm">
+                3rd Floor, Plot No.21, Kored Infra Building, Kakatiya Hills,
+                Guttala Begumpet, Kavuri Hills, Madhapur, Hyderabad, Telangana 500081
+              </p>
+              <a href="https://maps.app.goo.gl/SFxHh68doyTB4mFb6" target="_blank"
+                className="mt-auto pt-6 inline-flex items-center gap-2 text-[#1c4584] font-medium hover:text-[#17ace4] transition">
+                → View Map
+              </a>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col">
+              <h3 className="font-semibold text-lg text-gray-900 mb-4">MES Training Center:</h3>
+              <p className="text-gray-600 leading-relaxed text-sm">
+                18, Old Karur Road, Killa Chinthamani, Tiruchirappalli, Tamil Nadu 620002
+              </p>
+              <a href="https://maps.app.goo.gl/NmdtB37YDYvuVVgi9" target="_blank"
+                className="mt-auto pt-6 inline-flex items-center gap-2 text-[#1c4584] font-medium hover:text-[#17ace4] transition">
+                → View Map
+              </a>
+            </div>
           </div>
         </div>
       </section>

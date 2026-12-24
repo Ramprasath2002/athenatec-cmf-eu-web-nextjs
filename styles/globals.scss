@@ -1,3 +1,4 @@
+@use "./abstracts/mixins" as *;
 @import "tailwindcss";
 
 @font-face {
@@ -42,79 +43,109 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f172a;
-  --surface-soft: #f8fafc;
-  --surface-tint: #f3f7fb;
-  --border-subtle: #e2e8f0;
+  --foreground: #171717;
 
-  --brand-deep: #0f2547;
-  --brand-primary: #15356e;
-  --brand-accent: #0092d6;
-  --brand-cyan: #17ace4;
-  --brand-muted: #64748b;
+  --brand-deep: #15356e;
+  --brand-primary: #1c4584;
+  --brand-accent: #17ace4;
+  --brand-muted: #6b7280;
 
   color-scheme: light;
+}
+
+.eu-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .eu-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .eu-container {
+    padding-inline: 2rem;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "OutfitRegular", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "OutfitRegular", "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "OutfitRegular", ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-}
-
-h1,
-h2,
-h3,
-h4,
-.font-display {
-  font-family: "OutfitSemiBold", "OutfitBold", ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.02em;
-}
-
-::selection {
-  background: rgba(0, 146, 214, 0.16);
-  color: #0f2547;
-}
-
-/* EU Accessibility Modes */
-html.eu-a11y-large {
-  font-size: 112.5%;
-}
-
-html.eu-a11y-contrast body {
-  background: #ffffff;
-  color: #020617;
-}
-
-html.eu-a11y-contrast a:focus-visible,
-html.eu-a11y-contrast button:focus-visible {
-  outline: 3px solid #0092d6;
-  outline-offset: 3px;
-}
-
-html.eu-a11y-reduced-motion *,
-html.eu-a11y-reduced-motion *::before,
-html.eu-a11y-reduced-motion *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+.lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ── Lenis smooth scroll ───────────────────────────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ── Base styles ───────────────────────────────────────────────────────────── */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "OutfitRegular", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+@include motion-reduce {
   *,
   *::before,
   *::after {
@@ -125,29 +156,69 @@ html.eu-a11y-reduced-motion *::after {
   }
 }
 
-.eu-container {
-  max-width: 1280px;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
+::selection {
+  background: rgba(23, 172, 228, 0.2);
+  color: inherit;
 }
 
-@keyframes eu-logo-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
+.card,
+[class*="-card"],
+[class*="_card"],
+.collaborator-feature,
+.advisory-card,
+.timeline-node,
+.card-hover-stabilized,
+[class*="hover\:-translate"],
+[class*="hover\:translate"],
+[class*="hover\:scale"],
+[class*="group-hover\:-translate"],
+[class*="group-hover\:translate"],
+[class*="group-hover\:scale"] {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  outline: 1px solid transparent;
+}
+
+ .partner-card,
+.leader-card,
+.collaborator-feature,
+.advisory-card,
+.testimonial-card,
+.about-card,
+.value-card,
+.accelerator-card,
+.article-card,
+.blog-card,
+.job-card,
+.case-card,
+.service-card,
+.journey-card,
+.why-card,
+.product-card,
+.card-hover-stabilized {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    pointer-events: auto;
+    z-index: -1;
   }
-  100% {
-    transform: translate3d(-50%, 0, 0);
+}
+
+@media (hover: none) {
+  .card,
+  [class*="-card"],
+  [class*="_card"],
+  .collaborator-feature,
+  .advisory-card,
+  .testimonial-card,
+  .card-hover-stabilized,
+  [class*="hover\:-translate"],
+  [class*="hover\:translate"] {
+    transform: none !important;
   }
 }
 
-.eu-marquee-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  animation: eu-logo-marquee 36s linear infinite;
-  will-change: transform;
-}
-
-.eu-marquee-wrapper:hover .eu-marquee-track {
-  animation-play-state: paused;
-}

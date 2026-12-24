@@ -1,0 +1,197 @@
+@use "../../../styles/abstracts/mixins" as *;
+.who-we-are {
+  background: #f4fbff;
+  padding: 3rem 0;
+
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+  }
+ 
+   .who-title {
+    font-size: 2.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: #111;
+  }
+
+   .who-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 1rem;
+    max-width: 580px;
+  }
+
+   .who-button {
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 999px;
+    border: 2px solid #1c4584;
+    color: #1c4584;
+    background: transparent;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: #1c4584;
+      color: #fff;
+    }
+  }
+
+ 
+  .who-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+
+ 
+  @include tablet {
+    .container {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .who-title {
+      font-size: 2.3rem;
+    }
+
+    .who-description {
+      max-width: 100%;
+    }
+  }
+
+ 
+  @include mobile {
+    padding: 4rem 0;
+
+    .container {
+      padding: 0 1.25rem;
+    }
+
+    .who-title {
+      font-size: 2rem;
+    }
+
+    .who-description {
+      font-size: 0.95rem;
+    }
+
+    .who-button {
+      padding: 0.7rem 1.6rem;
+    }
+  }
+
+ 
+  @include mobile {
+    padding: 3rem 0;
+
+    .section-eyebrow {
+      font-size: 0.85rem;
+    }
+
+    .who-title {
+      font-size: 1.75rem;
+      line-height: 1.3;
+    }
+
+    .who-description {
+      font-size: 0.9rem;
+    }
+
+    .who-button {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}
+.soc-factory {
+  padding: 50px 20px;
+  background: #ffffff;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #1c4584;
+    margin-bottom: 60px;
+  }
+
+
+
+  &__card {
+    background: #e9edf3;
+    padding: 40px;
+    border-radius: 10px;
+    position: relative;
+    transition: 0.3s ease;
+
+    p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  &__stars {
+    font-size: 18px;
+    color: #1c4584;
+    margin-bottom: 20px;
+  }
+
+  .soc-factory__card {
+    background: #e9edf3;
+    padding: 40px;
+    border-radius: 10px;
+    position: relative;
+    transition: 0.3s ease;
+    overflow: hidden;
+
+    p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+ 
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: #1c4584;
+      transition: width 0.3s ease;
+    }
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,119 @@
+export const criticalManufacturingFaqs = [
+  {
+    question: "What is included in Critical Manufacturing MES implementation services?",
+    answer:
+      "Athenatec supports discovery, blueprinting, configuration, custom development, integrations, validation, testing, training, go-live, and hypercare for Critical Manufacturing MES programs.",
+  },
+  {
+    question: "Which industries does Athenatec support for Critical Manufacturing MES?",
+    answer:
+      "Our Critical Manufacturing MES experience includes semiconductor, medical device, electronics, discrete manufacturing, solar, and clean energy manufacturing environments.",
+  },
+  {
+    question: "Can Athenatec upgrade legacy CM MES environments?",
+    answer:
+      "Yes. Athenatec supports Critical Manufacturing MES upgrades across v7.2, 8.x, 9.0, and 10.x, version migrations, data readiness, testing, and post-upgrade production support.",
+  },
+  {
+    question: "Does Athenatec integrate Critical Manufacturing MES with ERP and PLM?",
+    answer:
+      "Yes. We integrate Critical Manufacturing MES with Oracle ERP, SAP, PLM, quality systems, equipment interfaces, analytics platforms, and other factory applications.",
+  },
+];
+
+export const oracleCloudFaqs = [
+  {
+    question: "What Oracle Cloud ERP implementation services does Athenatec provide?",
+    answer:
+      "Athenatec supports Oracle Cloud ERP assessment, solution design, configuration, data migration, integrations, testing, training, deployment, and ongoing support.",
+  },
+  {
+    question: "Can Oracle Cloud ERP integrate with MES and PLM systems?",
+    answer:
+      "Yes. We connect Oracle Cloud ERP with MES, PLM, SCM, quality, inventory, finance, and shop-floor applications to create a controlled manufacturing data flow.",
+  },
+  {
+    question: "Does Athenatec support Oracle Cloud migrations?",
+    answer:
+      "Yes. Athenatec helps manufacturers move from legacy on-prem systems to Oracle Cloud with gap analysis, data readiness, integration planning, and controlled cutover.",
+  },
+  {
+    question: "Which Oracle Cloud modules can Athenatec implement?",
+    answer:
+      "Our Oracle Cloud services cover ERP, SCM, HCM, finance, procurement, inventory, order management, supply chain planning, and related enterprise workflows.",
+  },
+];
+
+export const oracleAgilePlmFaqs = [
+  {
+    question: "What is included in Oracle Agile PLM implementation services?",
+    answer:
+      "Athenatec implements Oracle Agile PLM workflows for product records, BOMs, change control, supplier data, quality processes, integrations, migration, testing, and support.",
+  },
+  {
+    question: "Can Athenatec integrate Oracle Agile PLM with MES and ERP?",
+    answer:
+      "Yes. We build controlled PLM-to-ERP and PLM-to-MES integrations so approved product and change data flows into manufacturing execution without manual re-entry.",
+  },
+  {
+    question: "Does Athenatec support Agile PLM upgrades or migrations?",
+    answer:
+      "Yes. Athenatec supports Agile PLM upgrades, migrations, data cleanup, validation, reporting, and long-term application support.",
+  },
+  {
+    question: "Which manufacturers benefit from Oracle Agile PLM?",
+    answer:
+      "Oracle Agile PLM is valuable for product-centric manufacturers that need centralized change control, BOM governance, compliance traceability, and clean handoffs to ERP and MES.",
+  },
+];
+
+export const mesImplementationFaqs = [
+  {
+    question: "What is MES implementation?",
+    answer:
+      "MES implementation is the process of designing, configuring, integrating, validating, deploying, and supporting a manufacturing execution system that controls production workflows, traceability, quality, equipment interaction, and shop-floor visibility.",
+  },
+  {
+    question: "How long does a manufacturing execution system implementation take?",
+    answer:
+      "Timeline depends on plant complexity, integrations, validation scope, and rollout model. A focused pilot can move quickly, while multi-site MES transformation is usually phased across blueprint, build, test, deployment, and hypercare waves.",
+  },
+  {
+    question: "Which MES platforms does Athenatec implement?",
+    answer:
+      "Athenatec implements Critical Manufacturing MES and also supports MES integrations with Oracle Cloud ERP, Oracle Agile PLM, SAP, equipment systems, quality systems, and analytics platforms.",
+  },
+  {
+    question: "How do MES consulting services reduce implementation risk?",
+    answer:
+      "Experienced MES consultants reduce risk by aligning stakeholders early, defining a practical blueprint, protecting master data quality, planning integrations, validating workflows, training users, and supporting production after go-live.",
+  },
+  {
+    question: "Does Athenatec support regulated MES implementations?",
+    answer:
+      "Yes. Athenatec supports regulated and high-tech manufacturing environments, including medical device and semiconductor operations that require traceability, validation discipline, controlled changes, and reliable production support.",
+  },
+];
+
+export const priorityServiceOffers = [
+  {
+    name: "MES blueprint and implementation planning",
+    description:
+      "Requirements workshops, current-state analysis, future-state design, rollout planning, and implementation governance.",
+  },
+  {
+    name: "MES configuration and custom development",
+    description:
+      "Workflow configuration, module setup, extensions, reports, user roles, and shop-floor process enablement.",
+  },
+  {
+    name: "ERP, PLM, equipment, and quality integrations",
+    description:
+      "Integration design and build for enterprise applications, factory equipment, quality systems, analytics, and automation layers.",
+  },
+  {
+    name: "Testing, validation, training, and hypercare",
+    description:
+      "SIT, UAT, automated testing support, validation readiness, user training, go-live planning, and post-launch support.",
+  },
+];
