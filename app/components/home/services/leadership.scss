@@ -420,14 +420,14 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
 
-    &::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #f4b400;
-      box-shadow: 0 0 8px rgba(244, 180, 0, 0.9);
-    }
+    // &::before {
+    //   content: "";
+    //   width: 6px;
+    //   height: 6px;
+    //   border-radius: 50%;
+    //   background: #f4b400;
+    //   box-shadow: 0 0 8px rgba(244, 180, 0, 0.9);
+    // }
   }
 
   .leader-card__bio {
