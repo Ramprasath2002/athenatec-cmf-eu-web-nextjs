@@ -149,13 +149,15 @@ export default function CriticalManufacturingMesPage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#0a2146] text-white">
         <div className="absolute inset-0">
-          <Image
-            src="/assets/images/CMC.webp"
-            alt="Critical Manufacturing MES Implementation"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-right"
+          <video
+            src="/assets/videos/CMF_hero_slider.mp4"
+            poster="/assets/images/CMC.webp"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover object-right"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#071c3c]/95 via-[#0a2146]/80 to-transparent" />
         </div>
